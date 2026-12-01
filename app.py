@@ -62,6 +62,7 @@ CATALOGO = [
     ("paginas/7_perfis.py", "Perfis de pacientes (ML)", "🧩"),
     ("paginas/8_previsao.py", "Previsão de faltas (ML)", "🤖"),
     ("paginas/9_simulador.py", "Simulador de risco (ML)", "🧮"),
+    ("paginas/11_variaveis.py", "Variáveis novas (ML)", "➕"),
     ]
 paginas = [st.Page(arq, title=titulo, icon=icone)
            for arq, titulo, icone in CATALOGO if (PASTA / arq).exists()]
