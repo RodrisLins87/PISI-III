@@ -1,0 +1,29 @@
+{
+ "n_treino": 88441,
+ "n_teste": 22080,
+ "divisao": "GroupShuffleSplit por paciente, 80/20, random_state=42",
+ "validacao_cruzada": "GroupKFold(3) por paciente, só no treino",
+ "padronizacao": "StandardScaler (z-score) nas variáveis contínuas, dentro do pipeline, ajustado só no treino",
+ "continuas": [
+  "Age",
+  "lead",
+  "hora_agend",
+  "hist_n",
+  "hist_falta",
+  "hist_taxa"
+ ],
+ "categoricas": [
+  "M",
+  "Scholarship",
+  "Hipertensao",
+  "Diabetes",
+  "Alcoholism",
+  "handcap_bin",
+  "SMS_received",
+  "dow",
+  "Neighbourhood"
+ ],
+ "profundidade_dt": 6,
+ "profundidade_rf": 12,
+ "melhor_cv": "Random Forest + SMOTE"
+}
