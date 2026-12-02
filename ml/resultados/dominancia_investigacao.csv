@@ -1,0 +1,202 @@
+bloco,grupo,categoria,consultas,faltas,taxa,pct_do_total
+resumo,Com antecedência,Todas,71959,20522,28.519,65.1089
+resumo,Mesmo dia,Todas,38562,1792,4.6471,34.8911
+resumo,Todas,Todas,110521,22314,20.1898,100.0
+horario_consulta,Todas,Consultas com horário no campo da data da consulta,0,0,0.0,0.0
+hora,Com antecedência,06h,1272,281,22.0912,1.7677
+hora,Com antecedência,07h,10848,2553,23.5343,15.0753
+hora,Com antecedência,08h,8661,2457,28.3685,12.036
+hora,Com antecedência,09h,7853,2327,29.632,10.9132
+hora,Com antecedência,10h,7453,2286,30.6722,10.3573
+hora,Com antecedência,11h,5985,1808,30.2089,8.3172
+hora,Com antecedência,12h,3577,1018,28.4596,4.9709
+hora,Com antecedência,13h,5930,1716,28.9376,8.2408
+hora,Com antecedência,14h,6423,1982,30.8579,8.9259
+hora,Com antecedência,15h,6002,1778,29.6235,8.3409
+hora,Com antecedência,16h,4192,1220,29.1031,5.8255
+hora,Com antecedência,17h,2188,678,30.9872,3.0406
+hora,Com antecedência,18h,1070,275,25.7009,1.487
+hora,Com antecedência,19h,420,112,26.6667,0.5837
+hora,Com antecedência,20h,82,30,36.5854,0.114
+hora,Com antecedência,21h,3,1,33.3333,0.0042
+hora,Mesmo dia,06h,305,21,6.8852,0.7909
+hora,Mesmo dia,07h,8365,358,4.2797,21.6923
+hora,Mesmo dia,08h,6687,347,5.1892,17.3409
+hora,Mesmo dia,09h,4970,199,4.004,12.8883
+hora,Mesmo dia,10h,3602,153,4.2476,9.3408
+hora,Mesmo dia,11h,2477,120,4.8446,6.4234
+hora,Mesmo dia,12h,1845,86,4.6612,4.7845
+hora,Mesmo dia,13h,3104,173,5.5735,8.0494
+hora,Mesmo dia,14h,2703,87,3.2186,7.0095
+hora,Mesmo dia,15h,2077,95,4.5739,5.3861
+hora,Mesmo dia,16h,1350,97,7.1852,3.5009
+hora,Mesmo dia,17h,721,44,6.1026,1.8697
+hora,Mesmo dia,18h,270,10,3.7037,0.7002
+hora,Mesmo dia,19h,68,2,2.9412,0.1763
+hora,Mesmo dia,20h,18,0,0.0,0.0467
+bairro,Com antecedência,AEROPORTO,5,1,20.0,62.5
+bairro,Mesmo dia,AEROPORTO,3,0,0.0,37.5
+bairro,Com antecedência,ANDORINHAS,1524,491,32.2178,67.374
+bairro,Mesmo dia,ANDORINHAS,738,30,4.065,32.626
+bairro,Com antecedência,ANTÔNIO HONÓRIO,180,43,23.8889,66.4207
+bairro,Mesmo dia,ANTÔNIO HONÓRIO,91,7,7.6923,33.5793
+bairro,Com antecedência,ARIOVALDO FAVALESSA,175,57,32.5714,62.0567
+bairro,Mesmo dia,ARIOVALDO FAVALESSA,107,5,4.6729,37.9433
+bairro,Com antecedência,BARRO VERMELHO,285,79,27.7193,67.3759
+bairro,Mesmo dia,BARRO VERMELHO,138,12,8.6957,32.6241
+bairro,Com antecedência,BELA VISTA,1113,323,29.0207,58.3639
+bairro,Mesmo dia,BELA VISTA,794,61,7.6826,41.6361
+bairro,Com antecedência,BENTO FERREIRA,659,184,27.9211,76.8065
+bairro,Mesmo dia,BENTO FERREIRA,199,9,4.5226,23.1935
+bairro,Com antecedência,BOA VISTA,221,55,24.8869,70.8333
+bairro,Mesmo dia,BOA VISTA,91,3,3.2967,29.1667
+bairro,Com antecedência,BONFIM,1708,513,30.0351,61.5939
+bairro,Mesmo dia,BONFIM,1065,37,3.4742,38.4061
+bairro,Com antecedência,CARATOÍRA,1691,541,31.9929,65.9259
+bairro,Mesmo dia,CARATOÍRA,874,50,5.7208,34.0741
+bairro,Com antecedência,CENTRO,2270,653,28.7665,68.0864
+bairro,Mesmo dia,CENTRO,1064,50,4.6992,31.9136
+bairro,Com antecedência,COMDUSA,237,55,23.2068,76.4516
+bairro,Mesmo dia,COMDUSA,73,1,1.3699,23.5484
+bairro,Com antecedência,CONQUISTA,472,141,29.8729,55.5948
+bairro,Mesmo dia,CONQUISTA,377,19,5.0398,44.4052
+bairro,Com antecedência,CONSOLAÇÃO,808,224,27.7228,58.7636
+bairro,Mesmo dia,CONSOLAÇÃO,567,12,2.1164,41.2364
+bairro,Com antecedência,CRUZAMENTO,1025,282,27.5122,73.319
+bairro,Mesmo dia,CRUZAMENTO,373,22,5.8981,26.681
+bairro,Com antecedência,DA PENHA,1367,383,28.0176,61.6599
+bairro,Mesmo dia,DA PENHA,850,46,5.4118,38.3401
+bairro,Com antecedência,DE LOURDES,222,45,20.2703,72.7869
+bairro,Mesmo dia,DE LOURDES,83,2,2.4096,27.2131
+bairro,Com antecedência,DO CABRAL,362,80,22.0994,64.6429
+bairro,Mesmo dia,DO CABRAL,198,8,4.0404,35.3571
+bairro,Com antecedência,DO MOSCOSO,306,87,28.4314,74.092
+bairro,Mesmo dia,DO MOSCOSO,107,5,4.6729,25.908
+bairro,Com antecedência,DO QUADRO,558,122,21.8638,65.7244
+bairro,Mesmo dia,DO QUADRO,291,18,6.1856,34.2756
+bairro,Com antecedência,ENSEADA DO SUÁ,163,48,29.4479,69.3617
+bairro,Mesmo dia,ENSEADA DO SUÁ,72,4,5.5556,30.6383
+bairro,Com antecedência,ESTRELINHA,344,91,26.4535,63.9405
+bairro,Mesmo dia,ESTRELINHA,194,15,7.732,36.0595
+bairro,Com antecedência,FONTE GRANDE,469,143,30.4904,68.7683
+bairro,Mesmo dia,FONTE GRANDE,213,6,2.8169,31.2317
+bairro,Com antecedência,FORTE SÃO JOÃO,1293,304,23.5112,68.4489
+bairro,Mesmo dia,FORTE SÃO JOÃO,596,42,7.047,31.5511
+bairro,Com antecedência,FRADINHOS,193,47,24.3523,74.8062
+bairro,Mesmo dia,FRADINHOS,65,1,1.5385,25.1938
+bairro,Com antecedência,GOIABEIRAS,533,122,22.8893,76.1429
+bairro,Mesmo dia,GOIABEIRAS,167,15,8.982,23.8571
+bairro,Com antecedência,GRANDE VITÓRIA,707,192,27.157,66.0131
+bairro,Mesmo dia,GRANDE VITÓRIA,364,25,6.8681,33.9869
+bairro,Com antecedência,GURIGICA,1105,424,38.371,54.7572
+bairro,Mesmo dia,GURIGICA,913,32,3.5049,45.2428
+bairro,Com antecedência,HORTO,114,41,35.9649,65.1429
+bairro,Mesmo dia,HORTO,61,1,1.6393,34.8571
+bairro,Com antecedência,ILHA DAS CAIEIRAS,670,190,28.3582,62.5584
+bairro,Mesmo dia,ILHA DAS CAIEIRAS,401,45,11.2219,37.4416
+bairro,Com antecedência,ILHA DE SANTA MARIA,1284,345,26.8692,68.1167
+bairro,Mesmo dia,ILHA DE SANTA MARIA,601,16,2.6622,31.8833
+bairro,Com antecedência,ILHA DO BOI,23,2,8.6957,65.7143
+bairro,Mesmo dia,ILHA DO BOI,12,1,8.3333,34.2857
+bairro,Com antecedência,ILHA DO FRADE,8,2,25.0,80.0
+bairro,Mesmo dia,ILHA DO FRADE,2,0,0.0,20.0
+bairro,Com antecedência,ILHA DO PRÍNCIPE,1503,489,32.5349,66.3283
+bairro,Mesmo dia,ILHA DO PRÍNCIPE,763,43,5.6356,33.6717
+bairro,Com antecedência,ILHAS OCEÂNICAS DE TRINDADE,2,2,100.0,100.0
+bairro,Com antecedência,INHANGUETÁ,785,191,24.3312,74.2668
+bairro,Mesmo dia,INHANGUETÁ,272,11,4.0441,25.7332
+bairro,Com antecedência,ITARARÉ,2381,869,36.4973,67.7575
+bairro,Mesmo dia,ITARARÉ,1133,54,4.7661,32.2425
+bairro,Com antecedência,JABOUR,1682,430,25.5648,67.0387
+bairro,Mesmo dia,JABOUR,827,21,2.5393,32.9613
+bairro,Com antecedência,JARDIM CAMBURI,5213,1359,26.0694,67.5522
+bairro,Mesmo dia,JARDIM CAMBURI,2504,106,4.2332,32.4478
+bairro,Com antecedência,JARDIM DA PENHA,2655,597,22.4859,68.4808
+bairro,Mesmo dia,JARDIM DA PENHA,1222,34,2.7823,31.5192
+bairro,Com antecedência,JESUS DE NAZARETH,1755,658,37.4929,61.5142
+bairro,Mesmo dia,JESUS DE NAZARETH,1098,38,3.4608,38.4858
+bairro,Com antecedência,JOANA D´ARC,852,239,28.0516,59.7057
+bairro,Mesmo dia,JOANA D´ARC,575,19,3.3043,40.2943
+bairro,Com antecedência,JUCUTUQUARA,480,125,26.0417,69.1643
+bairro,Mesmo dia,JUCUTUQUARA,214,8,3.7383,30.8357
+bairro,Com antecedência,MARIA ORTIZ,3730,1138,30.5094,64.255
+bairro,Mesmo dia,MARIA ORTIZ,2075,81,3.9036,35.745
+bairro,Com antecedência,MARUÍPE,1359,403,29.6542,71.4511
+bairro,Mesmo dia,MARUÍPE,543,21,3.8674,28.5489
+bairro,Com antecedência,MATA DA PRAIA,462,101,21.8615,71.7391
+bairro,Mesmo dia,MATA DA PRAIA,182,9,4.9451,28.2609
+bairro,Com antecedência,MONTE BELO,625,162,25.92,75.8495
+bairro,Mesmo dia,MONTE BELO,199,4,2.0101,24.1505
+bairro,Com antecedência,MORADA DE CAMBURI,78,16,20.5128,81.25
+bairro,Mesmo dia,MORADA DE CAMBURI,18,0,0.0,18.75
+bairro,Com antecedência,MÁRIO CYPRESTE,173,47,27.1676,46.6307
+bairro,Mesmo dia,MÁRIO CYPRESTE,198,7,3.5354,53.3693
+bairro,Com antecedência,NAZARETH,108,29,26.8519,80.0
+bairro,Mesmo dia,NAZARETH,27,0,0.0,20.0
+bairro,Com antecedência,NOVA PALESTINA,1186,344,29.0051,52.3852
+bairro,Mesmo dia,NOVA PALESTINA,1078,58,5.3803,47.6148
+bairro,Mesmo dia,PARQUE INDUSTRIAL,1,0,0.0,100.0
+bairro,Com antecedência,PARQUE MOSCOSO,594,164,27.6094,74.0648
+bairro,Mesmo dia,PARQUE MOSCOSO,208,15,7.2115,25.9352
+bairro,Com antecedência,PIEDADE,274,83,30.292,60.6195
+bairro,Mesmo dia,PIEDADE,178,5,2.809,39.3805
+bairro,Com antecedência,PONTAL DE CAMBURI,41,12,29.2683,59.4203
+bairro,Mesmo dia,PONTAL DE CAMBURI,28,0,0.0,40.5797
+bairro,Com antecedência,PRAIA DO CANTO,669,172,25.71,64.6377
+bairro,Mesmo dia,PRAIA DO CANTO,366,18,4.918,35.3623
+bairro,Com antecedência,PRAIA DO SUÁ,945,281,29.7354,73.3696
+bairro,Mesmo dia,PRAIA DO SUÁ,343,13,3.7901,26.6304
+bairro,Com antecedência,REDENÇÃO,931,257,27.6047,59.9485
+bairro,Mesmo dia,REDENÇÃO,622,18,2.8939,40.0515
+bairro,Com antecedência,REPÚBLICA,592,136,22.973,70.8982
+bairro,Mesmo dia,REPÚBLICA,243,7,2.8807,29.1018
+bairro,Com antecedência,RESISTÊNCIA,2818,857,30.4116,63.6117
+bairro,Mesmo dia,RESISTÊNCIA,1612,48,2.9777,36.3883
+bairro,Com antecedência,ROMÃO,1422,437,30.7314,64.2276
+bairro,Mesmo dia,ROMÃO,792,37,4.6717,35.7724
+bairro,Com antecedência,SANTA CECÍLIA,349,117,33.5244,77.9018
+bairro,Mesmo dia,SANTA CECÍLIA,99,6,6.0606,22.0982
+bairro,Com antecedência,SANTA CLARA,381,129,33.8583,75.2964
+bairro,Mesmo dia,SANTA CLARA,125,5,4.0,24.7036
+bairro,Com antecedência,SANTA HELENA,126,35,27.7778,70.7865
+bairro,Mesmo dia,SANTA HELENA,52,2,3.8462,29.2135
+bairro,Com antecedência,SANTA LUÍZA,284,66,23.2394,66.3551
+bairro,Mesmo dia,SANTA LUÍZA,144,11,7.6389,33.6449
+bairro,Com antecedência,SANTA LÚCIA,298,77,25.8389,68.0365
+bairro,Mesmo dia,SANTA LÚCIA,140,9,6.4286,31.9635
+bairro,Com antecedência,SANTA MARTHA,1648,463,28.0947,52.6349
+bairro,Mesmo dia,SANTA MARTHA,1483,33,2.2252,47.3651
+bairro,Com antecedência,SANTA TEREZA,865,229,26.474,64.9399
+bairro,Mesmo dia,SANTA TEREZA,467,43,9.2077,35.0601
+bairro,Com antecedência,SANTO ANDRÉ,1614,474,29.368,62.7771
+bairro,Mesmo dia,SANTO ANDRÉ,957,34,3.5528,37.2229
+bairro,Com antecedência,SANTO ANTÔNIO,1621,413,25.4781,59.0743
+bairro,Mesmo dia,SANTO ANTÔNIO,1123,69,6.1443,40.9257
+bairro,Com antecedência,SANTOS DUMONT,877,306,34.8917,68.7304
+bairro,Mesmo dia,SANTOS DUMONT,399,63,15.7895,31.2696
+bairro,Com antecedência,SANTOS REIS,353,94,26.6289,64.5338
+bairro,Mesmo dia,SANTOS REIS,194,18,9.2784,35.4662
+bairro,Com antecedência,SEGURANÇA DO LAR,103,26,25.2427,71.0345
+bairro,Mesmo dia,SEGURANÇA DO LAR,42,2,4.7619,28.9655
+bairro,Com antecedência,SOLON BORGES,337,65,19.2878,71.855
+bairro,Mesmo dia,SOLON BORGES,132,4,3.0303,28.145
+bairro,Com antecedência,SÃO BENEDITO,826,257,31.1138,57.401
+bairro,Mesmo dia,SÃO BENEDITO,613,30,4.894,42.599
+bairro,Com antecedência,SÃO CRISTÓVÃO,1274,346,27.1586,69.39
+bairro,Mesmo dia,SÃO CRISTÓVÃO,562,17,3.0249,30.61
+bairro,Com antecedência,SÃO JOSÉ,1376,373,27.1076,69.6004
+bairro,Mesmo dia,SÃO JOSÉ,601,55,9.1514,30.3996
+bairro,Com antecedência,SÃO PEDRO,1584,451,28.4722,64.7059
+bairro,Mesmo dia,SÃO PEDRO,864,64,7.4074,35.2941
+bairro,Com antecedência,TABUAZEIRO,1924,526,27.3389,61.45
+bairro,Mesmo dia,TABUAZEIRO,1207,46,3.8111,38.55
+bairro,Com antecedência,UNIVERSITÁRIO,112,31,27.6786,73.6842
+bairro,Mesmo dia,UNIVERSITÁRIO,40,1,2.5,26.3158
+bairro,Com antecedência,VILA RUBIM,598,136,22.7425,70.2703
+bairro,Mesmo dia,VILA RUBIM,253,5,1.9763,29.7297
+outras_consultas,Com antecedência,0,63409,17608,27.7689,88.1182
+outras_consultas,Com antecedência,1,7443,2490,33.4543,10.3434
+outras_consultas,Com antecedência,2 ou mais,1107,424,38.3017,1.5384
+outras_consultas,Mesmo dia,0,30914,1135,3.6715,80.167
+outras_consultas,Mesmo dia,1,5619,437,7.7772,14.5713
+outras_consultas,Mesmo dia,2 ou mais,2029,220,10.8428,5.2617
