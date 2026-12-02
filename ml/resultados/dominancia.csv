@@ -1,0 +1,7 @@
+estrategia,nome,escopo,n_teste,auc_total,auc_com_antecedencia,auc_ca_ic_inf,auc_ca_ic_sup,dif_vs_atual,dif_ic_inf,dif_ic_sup,variavel_principal,pct_importancia_principal
+a,(a) Modelo atual,Todas as consultas,22080,0.7292,0.5946,0.5837,0.6041,0.0,0.0,0.0,Antecedência (dias),49.6847
+b,(b) Sem as consultas do mesmo dia,Só consultas com antecedência (1 dia ou mais),14399,0.6049,0.6049,0.5949,0.6141,0.0103,0.0053,0.0148,Idade,23.6289
+c,(c) Sem a variável antecedência,Todas as consultas,22080,0.6298,0.5647,0.5531,0.5746,-0.0299,-0.0369,-0.0235,SMS recebido,23.2664
+d_mesmo,(d) Dois modelos: mesmo dia,Só consultas do mesmo dia,7681,0.6934,,,,,,,Bairro,19.7688
+d_ant,(d) Dois modelos: com antecedência,Só consultas com antecedência (1 dia ou mais),14399,0.6934,0.6049,0.5949,0.6141,0.0103,0.0053,0.0148,Idade,23.6289
+e,(e) Antecedência em faixas,Todas as consultas,22080,0.7299,0.5965,0.5846,0.6058,0.0018,-0.0008,0.0047,Antecedência (faixa),53.4877
