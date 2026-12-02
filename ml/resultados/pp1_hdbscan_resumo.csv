@@ -1,0 +1,4 @@
+min_cluster_size,min_samples,n_grupos,n_ruido,pct_ruido,silhueta_sem_ruido,ari_sem_ruido,ari_com_ruido,amplitude_taxa_pp,taxa_ruido,segundos
+200,10,129,1439,2.3099,0.8235,0.0933,0.089,20.0537,17.5517,65.5
+500,10,50,4624,7.4224,0.6076,0.1573,0.143,14.479,19.3516,64.6
+1000,10,15,1024,1.6437,0.54,0.8463,0.8282,11.3102,23.3015,64.3

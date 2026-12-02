@@ -60,6 +60,7 @@ CATALOGO = [
     ("paginas/5_historico.py", "Histórico e dia da semana", "🔁"),
     ("paginas/6_bairros.py", "Bairros", "📍"),
     ("paginas/7_perfis.py", "Perfis de pacientes (ML)", "🧩"),
+    ("paginas/7b_hdbscan.py", "PCA e HDBSCAN", "🧩"),
     ("paginas/8_previsao.py", "Previsão de faltas (ML)", "🤖"),
     ("paginas/9_simulador.py", "Simulador de risco (ML)", "🧮"),
     ("paginas/11_variaveis.py", "Variáveis novas (ML)", "➕"),

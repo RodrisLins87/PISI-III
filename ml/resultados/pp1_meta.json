@@ -1,0 +1,28 @@
+{
+ "pacientes": 62298,
+ "n_variaveis": 7,
+ "variaveis": [
+  "idade",
+  "masc",
+  "bolsa",
+  "hip",
+  "dia",
+  "alc",
+  "defic"
+ ],
+ "taxa_geral": 20.193438647919944,
+ "k": 7,
+ "limiar_variancia": 0.9,
+ "n_componentes": 6,
+ "variancia_acumulada_n": 93.56076205258049,
+ "variancia_cp1": 26.899561944880606,
+ "variancia_cp2": 16.18498443419515,
+ "kmeans_ari_sem_vs_com_pca": 0.9414678260441638,
+ "kmeans_silhueta_sem_pca": 0.5677086836280755,
+ "kmeans_silhueta_com_pca": 0.5997013868549685,
+ "hdbscan_min_samples": 10,
+ "amostra_silhueta": 10000,
+ "amostra_grafico": 8000,
+ "sklearn": "1.9.1",
+ "semente": 42
+}
