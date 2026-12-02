@@ -5,6 +5,7 @@ Pergunta que a página responde (PP2):
     É possível prever, antes da consulta, se o paciente vai faltar?
 
 Os números vêm de ml/treinar.py, calculados a partir do CSV original.
+A seção 4 (justiça do modelo) vem de ml/pp2_justica.py (ml/resultados/justica.csv).
 Os filtros da barra lateral NÃO se aplicam aqui: o modelo foi treinado e testado
 em toda a base.
 """
@@ -140,6 +141,134 @@ primeira, segunda = shap.iloc[0], shap.iloc[1]
 st.caption(f"SHAP calculado só no modelo final, sobre 2.000 consultas do teste. **{primeira['variavel']}** é "
            f"o fator mais importante, cerca de {dec(primeira['importancia_shap'] / segunda['importancia_shap'])}× "
            f"o de {segunda['variavel']} — o mesmo que a análise exploratória já indicava.")
+
+# ---------------- Justiça ----------------
+st.subheader("4. O modelo é justo?")
+
+# Regra dos 4/5 (usada em auditorias de discriminação): o grupo em pior situação deveria
+# ter pelo menos 80% do valor do grupo em melhor situação. Abaixo disso, a diferença é grande.
+REGRA_4_5 = 0.8
+
+if not (RES / "justica.csv").exists():
+    st.info("Análise de justiça ainda não gerada. Rode `python ml/pp2_justica.py` na pasta do dashboard.")
+else:
+    jus = pd.read_csv(RES / "justica.csv")
+    geral = jus[jus["atributo"] == "Geral"].iloc[0]
+
+    st.markdown(
+        "Um modelo pode ter bom desempenho **no geral** e, mesmo assim, errar mais com um grupo de pacientes. "
+        "Para conferir, medimos o modelo final **separadamente** por sexo, faixa etária e Bolsa Família, "
+        "no mesmo conjunto de teste das seções acima. Usamos duas medidas de justiça:")
+    c1, c2 = st.columns(2)
+    c1.markdown(
+        "**Igualdade de oportunidade** · diferença de *recall* entre os grupos. "
+        "Entre os pacientes que **realmente faltaram**, o modelo encontra a mesma proporção em cada grupo? "
+        "Se não, as faltas de um grupo ficam sem lembrete reforçado.")
+    c2.markdown(
+        "**Paridade demográfica** · diferença na **% de consultas marcadas como risco**. "
+        "O modelo marca a mesma proporção de cada grupo? Diferença aqui é em parte esperada, "
+        "porque os grupos faltam em taxas diferentes de verdade.")
+
+    abas = st.tabs(["Sexo", "Faixa etária", "Bolsa Família"])
+    for aba, atributo in zip(abas, ["Sexo", "Faixa etária", "Bolsa Família"]):
+        with aba:
+            t = jus[jus["atributo"] == atributo].sort_values("ordem")
+            r0 = t.iloc[0]
+            m1, m2 = st.columns(2)
+            m1.metric("Igualdade de oportunidade (diferença de recall)",
+                      f"{dec(r0['igualdade_oportunidade'] * 100)} p.p.",
+                      help=f"Grupos comparados: {r0['igualdade_oportunidade_grupos']}. Intervalo de 95%: "
+                           f"{dec(r0['igualdade_oportunidade_ic_inf'] * 100)} a "
+                           f"{dec(r0['igualdade_oportunidade_ic_sup'] * 100)} p.p.")
+            m2.metric("Paridade demográfica (diferença na % marcada)",
+                      f"{dec(r0['paridade_demografica'] * 100)} p.p.",
+                      help=f"Grupos comparados: {r0['paridade_demografica_grupos']}. Intervalo de 95%: "
+                           f"{dec(r0['paridade_demografica_ic_inf'] * 100)} a "
+                           f"{dec(r0['paridade_demografica_ic_sup'] * 100)} p.p.")
+
+            f = go.Figure()
+            for nome, col, cor in [("Faltas encontradas (recall)", "recall", AZUL),
+                                   ("Consultas marcadas como risco", "pct_risco", LARANJA)]:
+                f.add_trace(go.Bar(
+                    name=nome, x=t["grupo"], y=t[col] * 100, marker_color=cor, marker_cornerradius=4,
+                    error_y=dict(type="data", symmetric=False, color=TINTA_2, thickness=1.2, width=4,
+                                 array=(t[f"{col}_ic_sup"] - t[col]) * 100,
+                                 arrayminus=(t[col] - t[f"{col}_ic_inf"]) * 100),
+                    # rótulo dentro da barra, embaixo, para não brigar com a margem de erro
+                    text=[pct(v * 100, 0) for v in t[col]], textposition="inside",
+                    insidetextanchor="start", textfont=dict(color="white"),
+                    hovertemplate="<b>%{x}</b><br>" + nome + ": %{y:.1f}%<extra></extra>"))
+            f.add_hline(y=geral["recall"] * 100, line_dash="dot", line_color=TINTA_2)
+            estilizar(f, titulo_y="%", altura=420)
+            f.update_layout(barmode="group")
+            f.update_xaxes(type="category")
+            f.update_yaxes(range=[0, 105])
+
+            tab_j = t[["grupo", "consultas", "taxa_falta", "recall", "precisao",
+                       "taxa_alarme_falso", "pct_risco"]].copy()
+            tab_j["consultas"] = tab_j["consultas"].map(num)
+            for c in ["taxa_falta", "recall", "precisao", "taxa_alarme_falso", "pct_risco"]:
+                tab_j[c] = tab_j[c].map(lambda v: pct(v * 100))
+            tab_j.columns = ["Grupo", "Consultas no teste", "Taxa de falta real", "Recall (faltas encontradas)",
+                             "Precisão", "Alarmes falsos", "% marcada como risco"]
+            mostrar(f, tab_j, nome_tabela="Ver todas as métricas por grupo")
+
+            # conclusão do atributo, calculada a partir dos números
+            pior = t[t["mais_prejudicado"] == 1].iloc[0]
+            melhor = t.loc[t["recall"].idxmax()]
+            razao_rec = t["recall"].min() / t["recall"].max()
+            ic_inclui_zero = r0["igualdade_oportunidade_ic_inf"] <= 0
+            if ic_inclui_zero:
+                st.success(
+                    f"**Sem diferença comprovada.** O recall varia {dec(r0['igualdade_oportunidade'] * 100)} p.p. "
+                    f"entre os grupos, mas o intervalo de 95% inclui zero: a diferença pode ser só acaso.")
+            elif razao_rec >= REGRA_4_5:
+                st.info(
+                    f"**Diferença pequena, mas real.** O modelo encontra {pct(pior['recall'] * 100, 0)} das faltas "
+                    f"do grupo **{pior['grupo']}** e {pct(melhor['recall'] * 100, 0)} do grupo **{melhor['grupo']}**. "
+                    f"O pior grupo fica com {pct(razao_rec * 100, 0)} do recall do melhor, acima do limite de "
+                    f"{pct(REGRA_4_5 * 100, 0)} da regra dos 4/5.")
+            else:
+                st.warning(
+                    f"**Diferença grande.** O modelo encontra só {pct(pior['recall'] * 100, 0)} das faltas do grupo "
+                    f"**{pior['grupo']}**, contra {pct(melhor['recall'] * 100, 0)} do grupo **{melhor['grupo']}**. "
+                    f"O pior grupo fica com {pct(razao_rec * 100, 0)} do recall do melhor, abaixo do limite de "
+                    f"{pct(REGRA_4_5 * 100, 0)} da regra dos 4/5.")
+            st.caption("As barras finas mostram o intervalo de 95% (bootstrap por paciente, 300 sorteios). "
+                       f"A linha pontilhada é o recall do modelo em todas as consultas do teste "
+                       f"({pct(geral['recall'] * 100, 0)}).")
+
+    # limitação geral: atributos que não passam na regra dos 4/5
+    resumo = (jus[jus["atributo"] != "Geral"].groupby("atributo")
+              .apply(lambda t: pd.Series({
+                  "razao": t["recall"].min() / t["recall"].max(),
+                  "pior": t.loc[t["recall"].idxmin(), "grupo"],
+                  "rec_pior": t["recall"].min(),
+                  "taxa_pior": t.loc[t["recall"].idxmin(), "taxa_falta"]}), include_groups=False))
+    prejudicados = resumo[resumo["razao"] < REGRA_4_5]
+    if prejudicados.empty:
+        st.success("**Conclusão:** em nenhum dos atributos analisados a diferença de recall passa do limite da "
+                   "regra dos 4/5. O modelo trata os grupos de forma parecida.")
+    else:
+        textos = [f"**{a}** (grupo **{r['pior']}**: só {pct(r['rec_pior'] * 100, 0)} das faltas encontradas)"
+                  for a, r in prejudicados.iterrows()]
+        st.error(
+            "**Limitação do modelo:** a diferença de recall passa do limite da regra dos 4/5 em "
+            + "; ".join(textos) + ". Se o modelo for usado para escolher quem recebe lembrete reforçado, "
+            "boa parte das faltas desse grupo ficaria de fora. Uma explicação possível é que esse grupo falta "
+            "menos que a média (taxa real de " + "; ".join(pct(r["taxa_pior"] * 100) for _, r in prejudicados.iterrows())
+            + "), então o modelo aprende a marcá-lo menos como risco. Antes de usar o modelo, seria preciso "
+            "corrigir isso, por exemplo com um limiar de decisão próprio para esse grupo.")
+    st.caption("Sexo e Bolsa Família também são **variáveis de entrada** do modelo. Testar um modelo sem elas "
+               "é um próximo passo possível, fora do escopo desta análise.")
+
+    st.info(
+        "**Padronização.** As variáveis numéricas (idade, antecedência, hora do agendamento e histórico de "
+        "faltas) passam por **StandardScaler** (z-score: média 0 e desvio 1). Ele fica **dentro do pipeline** "
+        "e é **ajustado só no treino**: a média e o desvio vêm do treino e são reaplicados no teste, para "
+        "nenhuma informação do teste vazar para o modelo. As variáveis 0/1 entram como estão, o dia da semana "
+        "vira colunas 0/1 (one-hot) e o bairro vira a taxa de falta do bairro no treino (target encoding). "
+        "Depois disso, o SMOTE equilibra as classes, também só no treino.")
 
 st.warning(
     "**Cuidado ao generalizar:** o modelo foi treinado e testado só nesta base (Vitória-ES, 2016). "
